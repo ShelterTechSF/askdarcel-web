@@ -471,6 +471,7 @@ const ProvidedService = ({
             handleSelectChange={(value) => handleChange("categories", value)}
             label="Categories"
             optionsRoute="categories"
+            optionsPath="/api/v2/categories"
           />
         </li>
       </ul>

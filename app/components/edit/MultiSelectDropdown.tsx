@@ -38,6 +38,7 @@ type Props<T extends SelectOption> = {
   selectedItems?: T[];
   handleSelectChange: (newSelections: T[]) => void;
   optionsRoute: string;
+  optionsPath?: string;
   label: string;
 };
 
@@ -69,8 +70,8 @@ class MultiSelectDropdown<T extends SelectOption> extends Component<
   }
 
   componentDidMount() {
-    const { optionsRoute } = this.props;
-    dataService.get(`/api/${optionsRoute}`).then((json) => {
+    const { optionsRoute, optionsPath } = this.props;
+    dataService.get(optionsPath || `/api/${optionsRoute}`).then((json) => {
       this.setState({
         options: json[optionsRoute].map(dataToSelectValue),
       });
