@@ -230,7 +230,7 @@ function deletCollectionObject(
   promises: Promise<unknown>[]
 ) {
   if (path === "phones") {
-    promises.push(dataService.APIDelete(`/api/phones/${item.id}`));
+    promises.push(dataService.APIDelete(`/api/v2/phones/${item.id}`));
   }
 }
 
