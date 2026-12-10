@@ -419,6 +419,7 @@ const ProvidedService = ({
             handleSelectChange={(value) => handleChange("eligibilities", value)}
             label="Eligibility"
             optionsRoute="eligibilities"
+            optionsPath="/api/v2/eligibilities"
           />
         </li>
 
