@@ -17,8 +17,6 @@ export const MapOfLocations = ({
   if (userLocation === null) {
     return <Loader />;
   }
-  const { lat, lng } = userLocation;
-
   const distanceFromUser = (loc: LocationDetails) =>
     distanceInMiles(userLocation, {
       lat: Number(loc.address?.latitude) || 0,
@@ -49,7 +47,7 @@ export const MapOfLocations = ({
                       {loc.address.latitude && loc.address.longitude && (
                         <a
                           className="location-directions-link"
-                          href={`https://google.com/maps/dir/?api=1&origin=${lat},${lng}&destination=${loc.address.latitude},${loc.address.longitude}`}
+                          href={`https://google.com/maps/dir/?api=1&destination=${loc.address.latitude},${loc.address.longitude}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
