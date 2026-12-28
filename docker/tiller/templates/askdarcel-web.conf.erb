@@ -66,6 +66,10 @@ server {
         try_files /_version.json =404;
     }
 
+    location = /sitemap.xml {
+        try_files /sitemap.xml =404;
+    }
+
     location ~ ^/dist/(.*)$ {
         try_files /$1 /robots.txt =404;
     }

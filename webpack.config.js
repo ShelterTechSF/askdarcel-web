@@ -82,7 +82,7 @@ module.exports = {
     }),
     new ForkTsCheckerWebpackPlugin(),
     new CopyPlugin({
-      patterns: [{ from: "public", to: path.resolve(__dirname, "public") }],
+      patterns: [{ from: "public", to: buildDir }],
     }),
     new NodePolyfillPlugin(),
   ],
